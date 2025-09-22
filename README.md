@@ -1,2 +1,3 @@
 # p5.js
 descripcion y manipulacionde la libreria de p5
+La librería p5.js es una herramienta de JavaScript diseñada para crear gráficos, animaciones e interactividad de manera sencilla en la web. Su enfoque busca que programar se sienta como dibujar, permitiendo trabajar fácilmente con formas, colores, imágenes y texto, además de integrar entradas como clics, teclado, cámara o micrófono. Gracias a su versatilidad, es ampliamente usada en arte digital, diseño interactivo y proyectos creativos, convirtiéndose en un recurso ideal para programadores, artistas y diseñadores que buscan expresarse visualmente en entornos digitales.
