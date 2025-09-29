@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Generador de Patrones con Fade</title>
+  <style>
+    body {
+      margin: 0; padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+    canvas {
+      border: 2px solid #333;
+    }
+  </style>
+</head>
+<body>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+
+  <script>
+    let colores = [];
+    let formas = [];
+
+    let alpha = 255; // Nivel de opacidad para fade
+    let fadingOut = false;
+    let fadingIn = false;
+
+    let intervalo = 6000; // Tiempo entre cambios en ms
+    let ultimaActualizacion = 0;
+
+    function setup() {
+      createCanvas(400, 400);
+      noStroke();
+      generarPatron();
+      ultimaActualizacion = millis();
+    }
+
+    function draw() {
+      background(255);
+
+      // Tiempo para iniciar fade out
+      if (!fadingOut && !fadingIn && millis() - ultimaActualizacion > intervalo) {
+        fadingOut = true;
+      }
+
+      if (fadingOut) {
+        alpha -= 5; // velocidad del fade out (ajusta aquí)
+        if (alpha <= 0) {
+          alpha = 0;
+          generarPatron();
+          fadingOut = false;
+          fadingIn = true;
+        }
+      } else if (fadingIn) {
+        alpha += 5; // velocidad del fade in
+        if (alpha >= 255) {
+          alpha = 255;
+          fadingIn = false;
+          ultimaActualizacion = millis();
+        }
+      }
+
+      // Dibujar formas con transparencia alpha
+      for (let forma of formas) {
+        fill(red(forma.color), green(forma.color), blue(forma.color), alpha);
+        if (forma.tipo === 'circle') {
+          ellipse(forma.x, forma.y, forma.size, forma.size);
+        } else {
+          rect(forma.x, forma.y, forma.size, forma.size);
+        }
+      }
+    }
+
+    function generarPatron() {
+      colores = [];
+      for (let i = 0; i < 5; i++) {
+        colores.push(color(random(255), random(255), random(255)));
+      }
+
+      formas = [];
+      for (let i = 0; i < 10; i++) {
+        let forma = {
+          x: random(width),
+          y: random(height),
+          size: random(20, 100),
+          color: random(colores),
+          tipo: random(1) > 0.5 ? 'circle' : 'rect'
+        };
+        formas.push(forma);
+      }
+    }
+
+    function mousePressed() {
+      // Al hacer clic, forzar el cambio con fade out inmediato
+      if (!fadingOut && !fadingIn) {
+        fadingOut = true;
+      }
+    }
+  </script>
+</body>
+</html>
